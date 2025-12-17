@@ -91,6 +91,45 @@ button.primary:hover {
     flex-direction: column;
 }
 
+.tagger-sidebar {
+    width: 250px;
+    background: #252526;
+    border-left: 1px solid #3e3e3e;
+    display: flex;
+    flex-direction: column;
+}
+
+.tagger-content {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+#tag-output {
+    flex: 1;
+    background: #3e3e3e;
+    border: 1px solid #555;
+    color: #e0e0e0;
+    padding: 8px;
+    resize: none;
+    font-family: monospace;
+    font-size: 12px;
+    border-radius: 3px;
+}
+
+.button-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.button-group-vertical button {
+    width: 100%;
+    padding: 8px;
+}
+
 .sidebar-header {
     padding: 10px;
     font-weight: bold;

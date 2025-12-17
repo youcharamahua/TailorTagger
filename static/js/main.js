@@ -23,7 +23,10 @@ const els = {
     outputList: document.getElementById('output-list'),
     btnSkip: document.getElementById('btn-skip'),
     btnSave: document.getElementById('btn-save'),
-    statusMsg: document.getElementById('status-msg')
+    statusMsg: document.getElementById('status-msg'),
+    tagOutput: document.getElementById('tag-output'),
+    btnWd14: document.getElementById('btn-wd14'),
+    btnOtherApi: document.getElementById('btn-other-api')
 };
 
 // Init
@@ -35,6 +38,9 @@ function init() {
     els.btnAddOutput.addEventListener('click', addOutput);
     els.btnSkip.addEventListener('click', () => nextImage());
     els.btnSave.addEventListener('click', saveImage);
+    
+    els.btnWd14.addEventListener('click', interrogateWd14);
+    els.btnOtherApi.addEventListener('click', interrogateDoubao);
     
     els.targetWidth.addEventListener('change', updateCropBox);
     els.targetHeight.addEventListener('change', updateCropBox);
@@ -282,6 +288,112 @@ function onWheel(e) {
     state.transform.scale = newScale;
     
     applyTransform();
+}
+
+// --- Tagger ---
+
+async function interrogateWd14() {
+    if (state.currentIndex === -1) return;
+    
+    const imagePath = state.images[state.currentIndex];
+    
+    // Calculate crop params (Reuse logic)
+    const workspaceRect = els.workspace.getBoundingClientRect();
+    const cropRect = els.cropBox.getBoundingClientRect();
+    
+    const cropX_in_workspace = cropRect.left - workspaceRect.left;
+    const cropY_in_workspace = cropRect.top - workspaceRect.top;
+    
+    const relativeX = cropX_in_workspace - state.transform.x;
+    const relativeY = cropY_in_workspace - state.transform.y;
+    
+    const payload = {
+        image_path: imagePath,
+        crop_params: {
+            x: Math.round(relativeX),
+            y: Math.round(relativeY),
+            width: state.cropSize.width,
+            height: state.cropSize.height,
+            scale: state.transform.scale
+        }
+    };
+    
+    try {
+        els.statusMsg.textContent = "Interrogating WD1.4...";
+        els.tagOutput.value = "Loading...";
+        
+        const res = await fetch('/api/interrogate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+            els.statusMsg.textContent = "Tags received";
+            els.tagOutput.value = data.tags;
+        } else {
+            els.statusMsg.textContent = "Error";
+            els.tagOutput.value = "Error: " + data.message;
+        }
+    } catch (err) {
+        console.error(err);
+        els.statusMsg.textContent = "Error";
+        els.tagOutput.value = "Error calling backend";
+    }
+}
+
+async function interrogateDoubao() {
+    if (state.currentIndex === -1) return;
+    
+    const imagePath = state.images[state.currentIndex];
+    const currentTags = els.tagOutput.value;
+    
+    // Calculate crop params (Reuse logic)
+    const workspaceRect = els.workspace.getBoundingClientRect();
+    const cropRect = els.cropBox.getBoundingClientRect();
+    
+    const cropX_in_workspace = cropRect.left - workspaceRect.left;
+    const cropY_in_workspace = cropRect.top - workspaceRect.top;
+    
+    const relativeX = cropX_in_workspace - state.transform.x;
+    const relativeY = cropY_in_workspace - state.transform.y;
+    
+    const payload = {
+        image_path: imagePath,
+        current_tags: currentTags,
+        crop_params: {
+            x: Math.round(relativeX),
+            y: Math.round(relativeY),
+            width: state.cropSize.width,
+            height: state.cropSize.height,
+            scale: state.transform.scale
+        }
+    };
+    
+    try {
+        els.statusMsg.textContent = "Interrogating Doubao...";
+        // Don't clear value, maybe append "..."? Or just show status
+        
+        const res = await fetch('/api/doubao_interrogate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+            els.statusMsg.textContent = "Doubao tags received";
+            els.tagOutput.value = data.tags;
+        } else {
+            els.statusMsg.textContent = "Error";
+            alert("Doubao Error: " + data.message);
+        }
+    } catch (err) {
+        console.error(err);
+        els.statusMsg.textContent = "Error";
+        alert("Error calling backend");
+    }
 }
 
 // --- Save ---
