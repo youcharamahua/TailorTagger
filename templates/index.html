@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TailorTagger - Batch Photo Cropper</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-group">
+                <label>Target Size:</label>
+                <input type="number" id="target-width" value="512" min="1">
+                <span>x</span>
+                <input type="number" id="target-height" value="512" min="1">
+            </div>
+            <div class="header-group">
+                <button id="btn-select-root">Select Root Dir</button>
+                <button id="btn-add-output">Add Output Parent Dir</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">Files (<span id="file-count">0</span>)</div>
+                <ul id="file-list" class="file-list">
+                    <!-- List items injected by JS -->
+                </ul>
+            </aside>
+
+            <!-- Workspace -->
+            <section class="workspace" id="workspace">
+                <!-- Image Layer -->
+                <div id="image-layer" class="image-layer">
+                    <img id="current-image" src="" alt="" draggable="false">
+                </div>
+                
+                <!-- Crop Box Overlay -->
+                <div id="crop-box" class="crop-box"></div>
+                
+                <!-- Loading/Empty State -->
+                <div id="workspace-message" class="workspace-message">Select a root directory to start</div>
+            </section>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+                <div class="sidebar-header">Output Directories</div>
+                <div id="output-list" class="output-list">
+                    <!-- Output groups injected by JS -->
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-group">
+                <span id="status-msg" class="status-msg">Ready</span>
+            </div>
+            <div class="footer-group">
+                <button id="btn-skip">Next Image</button>
+                <button id="btn-save" class="primary">Save (Space)</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

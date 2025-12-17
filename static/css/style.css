@@ -1,0 +1,232 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header */
+.header {
+    height: 50px;
+    background-color: #2d2d2d;
+    border-bottom: 1px solid #3e3e3e;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    justify-content: space-between;
+}
+
+.header-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+input[type="number"] {
+    width: 60px;
+    background: #3e3e3e;
+    border: 1px solid #555;
+    color: white;
+    padding: 4px;
+    border-radius: 3px;
+}
+
+button {
+    background: #3e3e3e;
+    border: 1px solid #555;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button:hover {
+    background: #4e4e4e;
+}
+
+button.primary {
+    background: #007acc;
+    border-color: #007acc;
+}
+
+button.primary:hover {
+    background: #0062a3;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #252526;
+    border-right: 1px solid #3e3e3e;
+    display: flex;
+    flex-direction: column;
+}
+
+.right-sidebar {
+    width: 300px;
+    background: #252526;
+    border-left: 1px solid #3e3e3e;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 10px;
+    font-weight: bold;
+    background: #2d2d2d;
+    border-bottom: 1px solid #3e3e3e;
+}
+
+.file-list, .output-list {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.output-group {
+    margin-bottom: 10px;
+}
+
+.output-group-title {
+    padding: 8px 10px;
+    background: #333;
+    font-size: 12px;
+    font-weight: bold;
+    color: #aaa;
+    word-break: break-all;
+}
+
+.output-item {
+    padding: 5px 10px 5px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+.output-item:hover {
+    background-color: #2a2d2e;
+}
+
+.output-item input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.file-list li {
+    padding: 8px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    color: #cccccc;
+}
+
+.file-list li:hover {
+    background-color: #2a2d2e;
+}
+
+.file-list li.active {
+    background-color: #37373d;
+    color: white;
+}
+
+.file-list li.processed {
+    color: #666;
+    text-decoration: line-through;
+}
+
+/* Workspace */
+.workspace {
+    flex: 1;
+    background-color: #111;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.workspace-message {
+    position: absolute;
+    color: #666;
+    font-size: 1.2em;
+    pointer-events: none;
+}
+
+.image-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    /* Will be controlled by JS */
+}
+
+.image-layer img {
+    display: block;
+    pointer-events: none; /* Prevent native drag */
+}
+
+.crop-box {
+    position: absolute;
+    border: 2px solid #007acc;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    z-index: 10;
+    /* Size set by JS/CSS */
+}
+
+/* Footer */
+.footer {
+    height: 50px;
+    background-color: #2d2d2d;
+    border-top: 1px solid #3e3e3e;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    justify-content: space-between;
+}
+
+.footer-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+select {
+    background: #3e3e3e;
+    border: 1px solid #555;
+    color: white;
+    padding: 4px;
+    border-radius: 3px;
+    min-width: 200px;
+}
+
+.status-msg {
+    color: #aaa;
+    font-size: 12px;
+    margin-right: 10px;
+}
