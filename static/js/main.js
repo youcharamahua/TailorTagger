@@ -25,6 +25,7 @@ const els = {
     btnSave: document.getElementById('btn-save'),
     statusMsg: document.getElementById('status-msg'),
     tagOutput: document.getElementById('tag-output'),
+    tagVisualList: document.getElementById('tag-visual-list'),
     btnWd14: document.getElementById('btn-wd14'),
     btnOtherApi: document.getElementById('btn-other-api')
 };
@@ -44,6 +45,8 @@ function init() {
     
     els.targetWidth.addEventListener('change', updateCropBox);
     els.targetHeight.addEventListener('change', updateCropBox);
+    
+    els.tagOutput.addEventListener('input', renderTags);
     
     // Workspace Interaction
     els.workspace.addEventListener('mousedown', onMouseDown);
@@ -332,6 +335,7 @@ async function interrogateWd14() {
         if (data.success) {
             els.statusMsg.textContent = "Tags received";
             els.tagOutput.value = data.tags;
+            renderTags();
         } else {
             els.statusMsg.textContent = "Error";
             els.tagOutput.value = "Error: " + data.message;
@@ -385,6 +389,7 @@ async function interrogateDoubao() {
         if (data.success) {
             els.statusMsg.textContent = "Doubao tags received";
             els.tagOutput.value = data.tags;
+            renderTags();
         } else {
             els.statusMsg.textContent = "Error";
             alert("Doubao Error: " + data.message);
@@ -477,3 +482,45 @@ function nextImage() {
 }
 
 init();
+
+// --- Tag Management ---
+
+function renderTags() {
+    const text = els.tagOutput.value;
+    const tags = text.split(',').map(t => t.trim()).filter(t => t.length > 0);
+    
+    els.tagVisualList.innerHTML = '';
+    
+    tags.forEach(tag => {
+        const tagEl = document.createElement('div');
+        tagEl.className = 'tag-item';
+        
+        const span = document.createElement('span');
+        span.textContent = tag;
+        span.title = tag; // Tooltip for long tags
+        
+        const removeBtn = document.createElement('div');
+        removeBtn.className = 'tag-remove';
+        removeBtn.textContent = '\u00D7';
+        removeBtn.onclick = () => removeTag(tag);
+        
+        tagEl.appendChild(span);
+        tagEl.appendChild(removeBtn);
+        
+        els.tagVisualList.appendChild(tagEl);
+    });
+}
+
+function removeTag(tagToRemove) {
+    const text = els.tagOutput.value;
+    let tags = text.split(',').map(t => t.trim()).filter(t => t.length > 0);
+    
+    const index = tags.indexOf(tagToRemove);
+    if (index > -1) {
+        tags.splice(index, 1);
+    }
+    
+    els.tagOutput.value = tags.join(', ');
+    renderTags();
+}
+
